@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude's Computer: a real desktop on your TV, run by Claude</title>
+<meta name="description" content="Turns a Claude Code cloud session into a full Linux desktop, streamed to your Android TV or Google TV. Free and open source. No PC to buy, no extra monthly bill.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://claudes-computer.github.io/">
+<meta property="og:title" content="Claude's Computer">
+<meta property="og:description" content="A real desktop on your TV, run by Claude. Free and open source.">
+<meta property="og:image" content="https://claudes-computer.github.io/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude's Computer">
+<meta name="twitter:description" content="A real desktop on your TV, run by Claude. Free and open source.">
+<meta name="twitter:image" content="https://claudes-computer.github.io/img/social.png">
+<meta name="theme-color" content="#1e1e1e">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1e1e1e; --bg2:#161616; --card:#262626; --line:#333;
+  --ink:#f2efe9; --muted:#a8a39b; --accent:#de744a; --accent2:#f08a60;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(30,30,30,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px var(--serif)}
+nav .brand img{width:30px;height:30px}
+nav .links{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:560px){nav .links .hide-sm{display:none}}
+
+/* hero */
+.hero{text-align:center;padding:56px 0 40px}
+.hero .logo{width:min(520px,88%);margin:0 auto 34px}
+.pill{display:inline-block;font-size:13px;letter-spacing:.04em;color:var(--accent2);border:1px solid rgba(222,116,74,.4);border-radius:99px;padding:4px 12px;margin-bottom:22px}
+h1{font:600 clamp(34px,6vw,58px)/1.08 var(--serif);letter-spacing:-.01em;max-width:780px;margin:0 auto}
+.lede{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:640px;margin:20px auto 0}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;border-radius:10px;padding:13px 22px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#1a1a1a}
+.btn.primary:hover{background:var(--accent2)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--card)}
+.btn svg{width:18px;height:18px}
+.fine{color:var(--muted);font-size:14px;margin-top:16px}
+
+/* tv shot */
+.tv{margin:48px auto 0;max-width:980px}
+.tv .screen{border:10px solid #0d0d0d;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px #2c2c2c}
+.tv .stand{width:22%;height:10px;margin:0 auto;background:#0d0d0d;border-radius:0 0 8px 8px}
+
+/* sections */
+section{padding:72px 0}
+section.alt{background:var(--bg2)}
+.eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h2{font:600 clamp(28px,4vw,40px)/1.15 var(--serif);max-width:700px}
+.sub{color:var(--muted);max-width:640px;margin-top:14px;font-size:17px}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.card .ic{width:40px;height:40px;border-radius:10px;background:rgba(222,116,74,.14);display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:22px;height:22px;stroke:var(--accent)}
+.card h3{font:600 20px var(--serif);margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+
+.steps{counter-reset:s;display:grid;gap:16px;margin-top:40px}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.step:before{counter-increment:s;content:counter(s);width:52px;height:52px;border-radius:50%;background:var(--accent);color:#1a1a1a;display:grid;place-items:center;font:600 22px var(--serif)}
+.step h3{font:600 19px var(--serif);margin:3px 0 4px}
+.step p{color:var(--muted);font-size:15.5px}
+.step code{background:#1a1a1a;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--ink);font-size:14px}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+@media(max-width:700px){.shots{grid-template-columns:1fr}}
+.shots figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shots figcaption{padding:14px 18px;color:var(--muted);font-size:14.5px}
+
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px;list-style:none}
+.needs li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--muted);font-size:15px}
+.needs b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+
+.final{text-align:center}
+.final h2{margin:0 auto}
+.final .sub{margin:14px auto 0}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:flex-start}
+footer .fl{display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .disc{flex-basis:100%;font-size:13px;color:#7d7871}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/mark.png" alt="">Claude's Computer</a>
+    <div class="links">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="https://github.com/claudes-computer/claudes-computer">GitHub</a>
+      <a href="https://ko-fi.com/stuckdrew">Tip jar</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Claude's Computer" width="1056" height="402">
+    <span class="pill">Free &amp; open source · Alpha</span>
+    <h1>A real desktop on your TV, run by Claude.</h1>
+    <p class="lede">Claude's Computer turns a Claude Code cloud session into a full Linux desktop and streams it to your Android TV. Chrome, files, sound and your home network, with Claude on call to install and fix things.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/claudes-computer/claudes-computer#set-it-up-about-15-minutes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Get it on your TV
+      </a>
+      <a class="btn ghost" href="https://github.com/claudes-computer/claudes-computer">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        View on GitHub
+      </a>
+    </div>
+    <p class="fine">No PC to buy. No extra monthly bill: it runs on the Claude plan you already have.</p>
+
+    <div class="tv">
+      <div class="screen"><img src="img/desktop.webp" alt="The Claude's Computer desktop on a TV" width="1920" height="1080"></div>
+      <div class="stand"></div>
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow">What you get</p>
+    <h2>A whole computer, with nothing to plug in but a keyboard.</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <h3>A full desktop</h3>
+        <p>XFCE, Chrome, sound and files in the cloud, streamed to the TV. Your files, settings and logins are backed up to your Google Drive, so it comes back just as you left it.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
+        <h3>Your home network</h3>
+        <p>Over Tailscale, the desktop browses from your home internet instead of a datacenter's, and can reach the devices in your house when you ask.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Claude is the handyman</h3>
+        <p>Ask in your Claude session and it installs apps, fixes problems and updates the TVs. It wakes the desktop when you're back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Set up in about 15 minutes.</h2>
+    <div class="steps">
+      <div class="step"><div><h3>Install the TV app</h3><p>Get the app with Downloader on any Android TV or Google TV. Open it and scan the QR code with your phone to join your free Tailscale network.</p></div></div>
+      <div class="step"><div><h3>Say <code>desktop on</code></h3><p>Fork the project on GitHub, start a session on it at claude.ai/code, and type <code>desktop on</code>. Claude builds the computer in about three minutes.</p></div></div>
+      <div class="step"><div><h3>It opens on the TV</h3><p>Approve the sign-in and the desktop appears on the TV by itself. Plug in a keyboard and mouse and you're using it.</p></div></div>
+    </div>
+    <div class="shots">
+      <figure><img src="img/tv-connect.webp" alt="Connect this TV screen with a QR code" width="1280" height="720" loading="lazy"><figcaption>Sign in once with your phone. No passwords typed on the TV.</figcaption></figure>
+      <figure><img src="img/tv-asleep.webp" alt="The TV app while the computer is asleep" width="1280" height="720" loading="lazy"><figcaption>It sleeps when nobody's using it and wakes with a word, or a PIN on the TV.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="eyebrow">What you need</p>
+    <h2>Probably things you already have.</h2>
+    <ul class="needs">
+      <li><b>An Android TV or Google TV</b>Samsung or LG? Plug in a Google TV stick.</li>
+      <li><b>A keyboard and mouse</b>Cheap ones are fine, USB or Bluetooth.</li>
+      <li><b>A Claude plan</b>With Claude Code on the web.</li>
+      <li><b>Free accounts</b>GitHub and Tailscale.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Turn your TV into Claude's Computer.</h2>
+    <p class="sub">Built by one person, free and open source. It works, it isn't finished, and feedback is welcome.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://github.com/claudes-computer/claudes-computer#set-it-up-about-15-minutes">Get started</a>
+      <a class="btn ghost" href="https://ko-fi.com/stuckdrew">☕ Leave a tip</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Claude's Computer · MIT licensed</span>
+    <div class="fl">
+      <a href="https://github.com/claudes-computer/claudes-computer">GitHub</a>
+      <a href="https://github.com/claudes-computer/claudes-computer/releases/latest">Releases</a>
+      <a href="https://x.com/thecardiffgroup">X</a>
+      <a href="https://ko-fi.com/stuckdrew">Tip jar</a>
+    </div>
+    <p class="disc">Unofficial. Not made by, affiliated with, or endorsed by Anthropic. "Claude" and "Claude Code" are Anthropic's trademarks, used here only to say what this works with.</p>
+  </div>
+</footer>
+
+</body>
+</html>
